@@ -1,0 +1,29 @@
+class Solution {
+    public static String encode(String s) {
+        int l= s.length();
+        String output="";
+        int count =1;
+        for(int i=1;i<=l-1;i++)
+        {
+            if(s.charAt(i-1)!=s.charAt(i))
+            {
+                output=output+s.charAt(i-1);
+                output=output+Integer.toString(count);
+                count=1;
+            }
+            else{
+                count++;
+            }
+        }
+        output=output+s.charAt(s.length()-1);
+        output=output+Integer.toString(count);
+        return output;
+    }
+}
+
+
+
+
+Input: s = aaaabbbccc
+Output: a4b3c3
+Explanation: The character 'a' repeated 4 times consecutively and 'b' 3 times, 'c' also 3 times, so answer for this test case is a4b3c3
