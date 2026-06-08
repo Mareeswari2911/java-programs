@@ -1,0 +1,14 @@
+class Solution {
+    static int maximizeMoney(int N, int K) {
+        int max=0;
+        if(N%2==0)
+        {
+            max=max+(N/2)*K;
+        }
+        else
+        {
+            max=max+((N/2)+1)*K;
+        }
+        return max;
+    }
+};
